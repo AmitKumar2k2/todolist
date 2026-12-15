@@ -73,7 +73,7 @@ useEffect(() => {
 
             const noteData = {
                 title,
-                content
+                discription: content
             };
 
             if (editId) {
@@ -97,7 +97,7 @@ useEffect(() => {
     // EDIT NOTE
     const editNote = (note) => {
         setTitle(note.title);
-        setContent(note.content);
+        setContent(note.discription);
         setEditId(note._id);
     };
 

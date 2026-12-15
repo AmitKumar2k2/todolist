@@ -3,7 +3,7 @@ const {getNote, createNote, updateNote, deleteNote} = require("../controllers/no
 
 const router = express.Router();
 
-router.get("/", getNotes);
+router.get("/", getNote);
 
 router.post("/", createNote);
 
