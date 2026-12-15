@@ -13,7 +13,7 @@ function NoteList({ notes, editNote, deleteNote }) {
 
                     <h3>{note.title}</h3>
 
-                    <p>{note.content}</p>
+                    <p>{note.discription}</p>
 
                     <small>
                         Created: {new Date(note.createdAt).toLocaleDateString()}

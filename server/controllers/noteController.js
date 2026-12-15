@@ -2,11 +2,11 @@ const Note = require("../models/Notes");
 const asyncHandler = require("../utiles/asynchandler");
 
 const getNote = asyncHandler(async(req, res) =>{
-    const notes = (await Note.find()).sort({createdAt: -1});
+    const notes = await Note.find().sort({ createdAt: -1 });
 
     res.status(200).json({
         success: true,
-        count : notes.lengths,
+        count: notes.length,
         data: notes
     })
 });
