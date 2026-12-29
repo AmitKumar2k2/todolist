@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 
+const connectDB = require("./config/db");
 const noteRoutes = require("./routes/noteRoutes");
 
 const {
@@ -28,7 +29,14 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-app.use("/api/notes", noteRoutes);
+app.use("/api/notes", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+}, noteRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
