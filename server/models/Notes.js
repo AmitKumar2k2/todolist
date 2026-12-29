@@ -1,20 +1,16 @@
 const mongoose = require("mongoose");
 
 const notesSchema = new mongoose.Schema({
-    title :{
-        type : String,
-        requried : true
-    },
-
-    discription : {
+    title: {
         type: String,
-        requried : true
+        required: true
+    },
+    discription: {
+        type: String,
+        required: true
     }
-},
-{
-    timestamps : true
-}
-
-);  
+}, {
+    timestamps: true
+});
 
 module.exports = mongoose.model("Note", notesSchema);

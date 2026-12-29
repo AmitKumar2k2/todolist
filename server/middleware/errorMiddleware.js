@@ -7,7 +7,13 @@ const notFound = (req, res, next) => {
 
 
 const errorHandler = (err, req, res, next) => {
-    let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    let statusCode = res.statusCode === 200
+        ? err.statusCode || err.status || 500
+        : res.statusCode;
 
     let message = err.message || "Internal Server Error";
 
@@ -31,10 +37,17 @@ const errorHandler = (err, req, res, next) => {
             .join(", ");
     }
 
+    const isProduction = process.env.NODE_ENV === "production";
+    if (statusCode >= 500) {
+        console.error("API error:", err.message);
+    }
+
     res.status(statusCode).json({
         success: false,
-        message,
-        ...(process.env.NODE_ENV !== "production" && {
+        message: isProduction && statusCode >= 500
+            ? "Internal Server Error"
+            : message,
+        ...(!isProduction && {
             stack: err.stack
         })
     });
