@@ -2,6 +2,19 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Deployment configuration
+
+Set these environment variables in Vercel, then redeploy:
+
+- Frontend: `VITE_API_URL` should be the backend origin, for example
+  `https://your-backend.vercel.app`. The frontend appends `/api/notes`
+  automatically; the full `/api/notes` URL is also accepted.
+- Backend: `CLIENT_URL` should be the frontend origin, for example
+  `https://your-frontend.vercel.app`, without a trailing slash.
+
+The backend's notes API is at `/api/notes` and its health endpoint is at
+`/api/health`. A request to `/` is not an API route.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
